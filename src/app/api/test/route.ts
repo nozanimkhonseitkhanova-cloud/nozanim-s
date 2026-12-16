@@ -3,10 +3,20 @@ import { prisma } from '@/lib/prisma';
 import { getCurrentUser } from '@/lib/auth';
 import { testQuestions, calculateLevel } from '@/lib/test-questions';
 
-export async function GET() {
+export async function GET(request: NextRequest) {
     try {
         const user = await getCurrentUser();
         if (!user) return NextResponse.json({ error: 'Not authenticated' }, { status: 401 });
+        const studentId = request.nextUrl.searchParams.get('studentId');
+        if (!studentId) return NextResponse.json({ error: 'Student ID required' }, { status: 400 });
+        const student = await prisma.student.findUnique({ where: { id: studentId } });
+        if (!student) return NextResponse.json({ error: 'Student not found' }, { status: 404 });
+        if (user.role !== 'MAIN_MANAGER' && student.managerId !== user.userId) {
+            return NextResponse.json({ error: 'Access denied' }, { status: 403 });
+        }
+        if (student.track !== 'HIGH') {
+            return NextResponse.json({ error: 'Written tests are only available for High track students' }, { status: 400 });
+        }
         return NextResponse.json({ questions: testQuestions });
     } catch {
         return NextResponse.json({ error: 'Failed to fetch questions' }, { status: 500 });
@@ -25,6 +35,12 @@ export async function POST(request: NextRequest) {
 
         const student = await prisma.student.findUnique({ where: { id: studentId } });
         if (!student) return NextResponse.json({ error: 'Student not found' }, { status: 404 });
+        if (user.role !== 'MAIN_MANAGER' && student.managerId !== user.userId) {
+            return NextResponse.json({ error: 'Access denied' }, { status: 403 });
+        }
+        if (student.track !== 'HIGH') {
+            return NextResponse.json({ error: 'Written tests are only available for High track students' }, { status: 400 });
+        }
 
         const result = calculateLevel(answers);
 

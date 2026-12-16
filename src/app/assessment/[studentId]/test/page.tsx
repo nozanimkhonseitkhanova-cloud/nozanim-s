@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, use } from 'react';
+import { Suspense, useState, useEffect, use } from 'react';
 import { useRouter } from 'next/navigation';
 
 interface TestQuestion {
@@ -12,6 +12,14 @@ interface TestQuestion {
 }
 
 export default function TestPage({ params }: { params: Promise<{ studentId: string }> }) {
+    return (
+        <Suspense fallback={<div className="loading-page"><div className="loading-spinner lg" /><p className="loading-text">Loading test...</p></div>}>
+            <TestContent params={params} />
+        </Suspense>
+    );
+}
+
+function TestContent({ params }: { params: Promise<{ studentId: string }> }) {
     const { studentId } = use(params);
     const [questions, setQuestions] = useState<TestQuestion[]>([]);
     const [currentIndex, setCurrentIndex] = useState(0);
@@ -24,8 +32,12 @@ export default function TestPage({ params }: { params: Promise<{ studentId: stri
     useEffect(() => {
         const fetchQuestions = async () => {
             try {
-                const res = await fetch('/api/test');
-                if (!res.ok) { router.push('/dashboard'); return; }
+                const res = await fetch(`/api/test?studentId=${encodeURIComponent(studentId)}`);
+                if (!res.ok) {
+                    if (res.status === 400) router.push(`/assessment/${studentId}/speaking`);
+                    else router.push('/dashboard');
+                    return;
+                }
                 const data = await res.json();
                 setQuestions(data.questions);
             } catch {
@@ -35,7 +47,7 @@ export default function TestPage({ params }: { params: Promise<{ studentId: stri
             }
         };
         fetchQuestions();
-    }, [router]);
+    }, [router, studentId]);
 
     const handleSelect = (questionId: number, optionIndex: number) => {
         setAnswers(prev => ({ ...prev, [questionId]: optionIndex }));

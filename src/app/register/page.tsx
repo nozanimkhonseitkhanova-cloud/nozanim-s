@@ -2,7 +2,9 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import Icons from '@/components/Icons';
+import { homePath, isActivityBookSite } from '@/lib/app-mode';
 
 export default function RegisterPage() {
     const [fullName, setFullName] = useState('');
@@ -27,7 +29,7 @@ export default function RegisterPage() {
             const data = await res.json();
             if (!res.ok) throw new Error(data.error || 'Registration failed');
 
-            router.push('/dashboard');
+            router.push(homePath);
         } catch (err: unknown) {
             setError(err instanceof Error ? err.message : 'Registration failed');
         } finally {
@@ -42,7 +44,7 @@ export default function RegisterPage() {
                     <Icons.Logo size={48} />
                 </div>
                 <h1 className="auth-title">Create Account</h1>
-                <p className="auth-subtitle">Register as a manager to start assessing students</p>
+                <p className="auth-subtitle">{isActivityBookSite ? 'Register as a teacher to use the Activity Book' : 'Register as a manager to start assessing students'}</p>
 
                 {error && (
                     <div className="error-message">
@@ -71,7 +73,7 @@ export default function RegisterPage() {
                 </form>
 
                 <p className="auth-link">
-                    Already have an account? <a href="/">Sign in here</a>
+                    Already have an account? <Link href="/">Sign in here</Link>
                 </p>
             </div>
         </div>

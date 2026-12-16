@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Icons from '@/components/Icons';
+import { homePath, isActivityBookSite, siteName } from '@/lib/app-mode';
 
 export default function LoginPage() {
   const [username, setUsername] = useState('');
@@ -26,7 +27,7 @@ export default function LoginPage() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Login failed');
 
-      router.push('/dashboard');
+      router.push(homePath);
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Login failed');
     } finally {
@@ -38,10 +39,10 @@ export default function LoginPage() {
     <div className="auth-page">
       <div className="auth-card">
         <div className="auth-logo">
-          <Icons.Logo size={48} />
+          {isActivityBookSite ? <Icons.Book size={48} /> : <Icons.Logo size={48} />}
         </div>
-        <h1 className="auth-title">SpeakLevel</h1>
-        <p className="auth-subtitle">English Speaking Assessment Platform</p>
+        <h1 className="auth-title">{siteName}</h1>
+        <p className="auth-subtitle">{isActivityBookSite ? 'Speaking activities and worksheets for Speakout 3rd Edition' : 'English Speaking Assessment Platform'}</p>
 
         {error && (
           <div className="error-message">

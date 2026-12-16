@@ -6,72 +6,93 @@ export interface TestQuestion {
     correctAnswer: number;
 }
 
+// The school's own placement test: 55 multiple-choice grammar and vocabulary questions in
+// order of difficulty, grouped into levels A1-B2 (the test does not go above B2; the speaking
+// test can still place a student at C1-C2). Exactly ONE option is correct in each question.
+// Corrections to the paper version: Q11 option "to read" → "reads" and Q17 "anything" →
+// "anyone" (both were also correct), plus typo fixes. Ids start at 101 so answers saved
+// for the previous test can't be mixed up with these.
 export const testQuestions: TestQuestion[] = [
-    // ===== A1 (Starter) - Units 1-8 =====
-    { id: 1, level: 'A1', question: 'My name _____ Anna.', options: ['am', 'is', 'are', 'be'], correctAnswer: 1 },
-    { id: 2, level: 'A1', question: 'I _____ from Kazakhstan.', options: ['is', 'am', 'are', 'be'], correctAnswer: 1 },
-    { id: 3, level: 'A1', question: 'She _____ a student.', options: ['am', 'are', 'is', 'be'], correctAnswer: 2 },
-    { id: 4, level: 'A1', question: '_____ you a teacher?', options: ['Is', 'Am', 'Are', 'Do'], correctAnswer: 2 },
-    { id: 5, level: 'A1', question: 'This is _____ book.', options: ['a', 'an', 'the', 'my'], correctAnswer: 3 },
-    { id: 6, level: 'A1', question: 'They _____ happy.', options: ['is', 'am', 'are', 'be'], correctAnswer: 2 },
-    { id: 7, level: 'A1', question: 'I have two _____.', options: ['child', 'childs', 'children', 'childrens'], correctAnswer: 2 },
+    // ===== A1 (Starter) =====
+    { id: 101, level: 'A1', question: "I come _____ Italy.", options: ["to", "from", "at", "in"], correctAnswer: 1 },
+    { id: 102, level: 'A1', question: "Which one is grammatically right?", options: ["I am cold", "I has cold", "I have cold"], correctAnswer: 0 },
+    { id: 103, level: 'A1', question: "Ann, how are you?", options: ["I'm a nurse.", "I'm fine, thanks. And you?", "I am working.", "Good"], correctAnswer: 1 },
+    { id: 104, level: 'A1', question: "Whose key is that?", options: ["It's of Cate.", "It's Cate's.", "It's Cate.", "It's to Cate."], correctAnswer: 1 },
+    { id: 105, level: 'A1', question: "His office is on the first _____.", options: ["level", "ground", "stage", "floor"], correctAnswer: 3 },
+    { id: 106, level: 'A1', question: "I speak Hebrew and French but Ann _____.", options: ["don't", "doesn't", "speaks", "doesn't speaks"], correctAnswer: 1 },
+    { id: 107, level: 'A1', question: "I can't find my glasses. Can you look for _____, please?", options: ["they", "them", "it", "their"], correctAnswer: 1 },
+    { id: 108, level: 'A1', question: "_____ there any cars on the street?", options: ["Are", "Is", "Am", "Isn't"], correctAnswer: 0 },
+    { id: 109, level: 'A1', question: "(On the phone) Hello. Juliet _____.", options: ["speak", "speaking", "talking", "talk"], correctAnswer: 1 },
+    { id: 110, level: 'A1', question: "_____ do you go to the gym? – Twice a week.", options: ["How often", "Where", "How", "Why"], correctAnswer: 0 },
+    { id: 111, level: 'A1', question: "I like _____ in my spare time.", options: ["reading", "read", "reads", "to reading"], correctAnswer: 0 },
 
-    // ===== A2 (Elementary) - Units 1-8 =====
-    { id: 8, level: 'A2', question: 'She _____ to work every day.', options: ['go', 'goes', 'going', 'gone'], correctAnswer: 1 },
-    { id: 9, level: 'A2', question: 'I _____ coffee in the morning.', options: ['drink', 'drinks', 'drinking', 'drank'], correctAnswer: 0 },
-    { id: 10, level: 'A2', question: 'There _____ a book on the table.', options: ['is', 'are', 'am', 'be'], correctAnswer: 0 },
-    { id: 11, level: 'A2', question: 'He _____ TV last night.', options: ['watch', 'watches', 'watched', 'watching'], correctAnswer: 2 },
-    { id: 12, level: 'A2', question: 'My house is _____ than yours.', options: ['big', 'bigger', 'biggest', 'more big'], correctAnswer: 1 },
-    { id: 13, level: 'A2', question: 'I can _____ English.', options: ['speak', 'speaks', 'speaking', 'spoke'], correctAnswer: 0 },
-    { id: 14, level: 'A2', question: 'We _____ to the cinema yesterday.', options: ['go', 'goes', 'went', 'gone'], correctAnswer: 2 },
+    // ===== A2 (Elementary) =====
+    { id: 112, level: 'A2', question: "Chopin _____ music when he was three.", options: ["can read", "could read", "can to read", "can't read"], correctAnswer: 1 },
+    { id: 113, level: 'A2', question: "I _____ born in 1992.", options: ["was", "am", "were", "is"], correctAnswer: 0 },
+    { id: 114, level: 'A2', question: "Where _____ Ann and Mary at 6 pm yesterday?", options: ["are", "were", "was", "have been"], correctAnswer: 1 },
+    { id: 115, level: 'A2', question: "I went to the bookshop _____ 'Harry Potter'.", options: ["for buying", "to buy", "to buying", "for to buy"], correctAnswer: 1 },
+    { id: 116, level: 'A2', question: "He is interested _____ learning Romanian.", options: ["in", "on", "to", "for"], correctAnswer: 0 },
+    { id: 117, level: 'A2', question: "Would you like _____ to drink, sir?", options: ["anyone", "anywhere", "nothing", "something"], correctAnswer: 3 },
+    { id: 118, level: 'A2', question: "The doctor gave me a _____ for some medicine last week.", options: ["note", "recipe", "prescription", "receipt"], correctAnswer: 2 },
+    { id: 119, level: 'A2', question: "What _____ next weekend?", options: ["do you do", "are you doing", "will you do", "did you do"], correctAnswer: 1 },
+    { id: 120, level: 'A2', question: "'Why are you so hungry?' 'Oh, I _____ breakfast this morning.'", options: ["didn't have", "don't have", "hadn't", "haven't"], correctAnswer: 0 },
+    { id: 121, level: 'A2', question: "Look! The bus _____.", options: ["are coming", "is coming", "comes", "come"], correctAnswer: 1 },
 
-    // ===== A2+ (Pre-Intermediate) - Units 1-8 =====
-    { id: 15, level: 'A2+', question: 'I have _____ been to London.', options: ['ever', 'never', 'yet', 'already'], correctAnswer: 1 },
-    { id: 16, level: 'A2+', question: 'She _____ dinner when I called.', options: ['cooked', 'was cooking', 'cooks', 'has cooked'], correctAnswer: 1 },
-    { id: 17, level: 'A2+', question: 'You _____ wear a uniform at school.', options: ['must', 'can', 'should', 'have to'], correctAnswer: 3 },
-    { id: 18, level: 'A2+', question: 'I\'m going _____ a new car next year.', options: ['buy', 'buying', 'to buy', 'bought'], correctAnswer: 2 },
-    { id: 19, level: 'A2+', question: 'He\'s the _____ person I know.', options: ['funnier', 'funniest', 'more funny', 'most funny'], correctAnswer: 1 },
-    { id: 20, level: 'A2+', question: 'Have you _____ finished your homework?', options: ['yet', 'already', 'just', 'ever'], correctAnswer: 1 },
-    { id: 21, level: 'A2+', question: 'If it rains, I _____ stay home.', options: ['will', 'would', 'can', 'am'], correctAnswer: 0 },
+    // ===== A2+ (Pre-Intermediate) =====
+    { id: 122, level: 'A2+', question: "'I have never been to Africa.' '_____ have I.'", options: ["Either", "Neither", "So", "No"], correctAnswer: 1 },
+    { id: 123, level: 'A2+', question: "'Have you visited Birmingham?' '_____'", options: ["Not.", "Ever.", "Already.", "Not yet."], correctAnswer: 3 },
+    { id: 124, level: 'A2+', question: "My mother _____ the carpet when I got home yesterday afternoon.", options: ["is hoovering", "was hoovering", "were hoovering", "has been hoovering"], correctAnswer: 1 },
+    { id: 125, level: 'A2+', question: "My aunt _____ come to our wedding reception next month.", options: ["aren't going to", "isn't going to", "isn't", "will"], correctAnswer: 1 },
+    { id: 126, level: 'A2+', question: "I promise I _____ study harder.", options: ["will", "am going to", "may", "must"], correctAnswer: 0 },
+    { id: 127, level: 'A2+', question: "Is Emma _____ Carla?", options: ["tall as", "as tall as", "taller that", "more tall"], correctAnswer: 1 },
+    { id: 128, level: 'A2+', question: "Where is _____ chemist's, please?", options: ["the nearest", "nearer", "the most near", "more near"], correctAnswer: 0 },
+    { id: 129, level: 'A2+', question: "Is that purse _____?", options: ["to you", "you", "yours", "your"], correctAnswer: 2 },
 
-    // ===== B1 (Intermediate) - Units 1-8 =====
-    { id: 22, level: 'B1', question: 'If I _____ you, I would study harder.', options: ['am', 'was', 'were', 'be'], correctAnswer: 2 },
-    { id: 23, level: 'B1', question: 'The letter _____ yesterday.', options: ['sent', 'was sent', 'is sent', 'sends'], correctAnswer: 1 },
-    { id: 24, level: 'B1', question: 'She said she _____ tired.', options: ['is', 'was', 'were', 'be'], correctAnswer: 1 },
-    { id: 25, level: 'B1', question: 'I wish I _____ more free time.', options: ['have', 'has', 'had', 'having'], correctAnswer: 2 },
-    { id: 26, level: 'B1', question: 'He _____ English for five years.', options: ['studies', 'studied', 'has studied', 'is studying'], correctAnswer: 2 },
-    { id: 27, level: 'B1', question: 'The movie was _____ interesting than the book.', options: ['more', 'most', 'much', 'very'], correctAnswer: 0 },
-    { id: 28, level: 'B1', question: 'I\'d rather _____ at home tonight.', options: ['stay', 'staying', 'to stay', 'stayed'], correctAnswer: 0 },
+    // ===== B1 (Intermediate) =====
+    { id: 130, level: 'B1', question: "I _____ my mobile phone since 2009.", options: ["have had", "have", "had", "am having"], correctAnswer: 0 },
+    { id: 131, level: 'B1', question: "How long _____ English?", options: ["are you learning", "have you been learning", "do you have learn", "you learn"], correctAnswer: 1 },
+    { id: 132, level: 'B1', question: "We _____ the flight tickets yet.", options: ["will come", "comes", "haven't got", "shall come"], correctAnswer: 2 },
+    { id: 133, level: 'B1', question: "When Simon _____ back tonight, he'll do the washing-up.", options: ["will come", "comes", "come", "shall come"], correctAnswer: 1 },
+    { id: 134, level: 'B1', question: "Would you mind _____ the gate, please?", options: ["closing", "to close", "close", "closed"], correctAnswer: 0 },
+    { id: 135, level: 'B1', question: "I _____ smoke when I was 20.", options: ["use to", "used to", "wouldn't", "couldn't"], correctAnswer: 1 },
+    { id: 136, level: 'B1', question: "You should _____ martial arts.", options: ["get off", "start up", "take up", "take off"], correctAnswer: 2 },
+    { id: 137, level: 'B1', question: "Could you tell me when _____?", options: ["does the train leave", "the train leaves", "does leave the train", "leaves the train"], correctAnswer: 1 },
+    { id: 138, level: 'B1', question: "_____ did you travel with?", options: ["How", "Who", "Whose", "What"], correctAnswer: 1 },
+    { id: 139, level: 'B1', question: "Look out! You _____ off the bike.", options: ["will fall", "are going to fall", "are falling", "might fall"], correctAnswer: 1 },
+    { id: 140, level: 'B1', question: "You _____ see a doctor.", options: ["did", "would", "should", "had"], correctAnswer: 2 },
 
-    // ===== B1+ (Intermediate Plus) - Units 1-8 =====
-    { id: 29, level: 'B1+', question: 'If I had studied harder, I _____ the exam.', options: ['passed', 'would pass', 'would have passed', 'had passed'], correctAnswer: 2 },
-    { id: 30, level: 'B1+', question: 'I wish I _____ go to the party last night.', options: ['can', 'could', 'could have', 'would'], correctAnswer: 1 },
-    { id: 31, level: 'B1+', question: 'She must _____ left already.', options: ['have', 'has', 'had', 'having'], correctAnswer: 0 },
-    { id: 32, level: 'B1+', question: 'Not only _____ she intelligent, but she is also kind.', options: ['is', 'was', 'does', 'has'], correctAnswer: 0 },
-    { id: 33, level: 'B1+', question: 'He\'s used to _____ in a big city.', options: ['live', 'living', 'lived', 'lives'], correctAnswer: 1 },
-    { id: 34, level: 'B1+', question: 'The report needs _____.', options: ['to finish', 'finishing', 'finished', 'finish'], correctAnswer: 1 },
-    { id: 35, level: 'B1+', question: 'By the time we arrived, the film _____.', options: ['started', 'has started', 'had started', 'starts'], correctAnswer: 2 },
+    // ===== B1+ (Intermediate Plus) =====
+    { id: 141, level: 'B1+', question: "My mobile phone _____.", options: ["has been stolen", "has stolen", "have been stolen", "stole"], correctAnswer: 0 },
+    { id: 142, level: 'B1+', question: "Carla _____ me to go to university.", options: ["said", "told", "made", "suggested"], correctAnswer: 1 },
+    { id: 143, level: 'B1+', question: "I've spoken to the boy _____ father died of cancer last week.", options: ["who", "whose", "that", "which"], correctAnswer: 1 },
+    { id: 144, level: 'B1+', question: "If I were a prince, I _____ a palace.", options: ["'d have", "'ll have", "'d have had", "have"], correctAnswer: 0 },
+    { id: 145, level: 'B1+', question: "Drive _____, otherwise you'll have an accident.", options: ["more careful", "less carefully", "more carefully", "much more careful"], correctAnswer: 2 },
+    { id: 146, level: 'B1+', question: "If they _____ next to each other on the plane, they wouldn't have got married.", options: ["hadn't sat", "had sat", "sat", "didn't sit"], correctAnswer: 0 },
+    { id: 147, level: 'B1+', question: "When I got home, someone _____ the window.", options: ["broke", "brokes", "had broken", "hadn't broken"], correctAnswer: 2 },
 
-    // ===== B2 (Upper-Intermediate) - Units 1-8 =====
-    { id: 36, level: 'B2', question: 'Had I known about the problem, I _____ helped.', options: ['will have', 'would have', 'had', 'have'], correctAnswer: 1 },
-    { id: 37, level: 'B2', question: 'The project is _____ completion.', options: ['near', 'nearing', 'nearly', 'neared'], correctAnswer: 1 },
-    { id: 38, level: 'B2', question: 'She couldn\'t help _____ when she heard the joke.', options: ['laugh', 'laughing', 'to laugh', 'laughed'], correctAnswer: 1 },
-    { id: 39, level: 'B2', question: 'It\'s high time we _____ a decision.', options: ['make', 'made', 'making', 'to make'], correctAnswer: 1 },
-    { id: 40, level: 'B2', question: '_____ the circumstances, we did well.', options: ['Given', 'Giving', 'Gave', 'Give'], correctAnswer: 0 },
-    { id: 41, level: 'B2', question: 'The more you practice, the _____ you become.', options: ['good', 'better', 'best', 'well'], correctAnswer: 1 },
-    { id: 42, level: 'B2', question: 'He denied _____ the window.', options: ['break', 'to break', 'breaking', 'broke'], correctAnswer: 2 },
-
-    // ===== C1 (Advanced) - Units 1-8 =====
-    { id: 43, level: 'C1', question: 'Hardly _____ the door when the phone rang.', options: ['I had closed', 'had I closed', 'I closed', 'did I close'], correctAnswer: 1 },
-    { id: 44, level: 'C1', question: 'The discovery was _____ to a breakthrough in medicine.', options: ['instrumental', 'fundamental', 'detrimental', 'incremental'], correctAnswer: 0 },
-    { id: 45, level: 'C1', question: 'She _____ have been more helpful if she had tried.', options: ['can\'t', 'couldn\'t', 'wouldn\'t', 'shouldn\'t'], correctAnswer: 1 },
-    { id: 46, level: 'C1', question: 'Were it not for his support, I _____ succeeded.', options: ['wouldn\'t have', 'hadn\'t', 'won\'t have', 'didn\'t'], correctAnswer: 0 },
-    { id: 47, level: 'C1', question: 'The proposal was met with _____ opposition.', options: ['fierce', 'hard', 'strong', 'heavy'], correctAnswer: 0 },
-    { id: 48, level: 'C1', question: 'No sooner _____ arrived than it started raining.', options: ['we had', 'had we', 'we have', 'have we'], correctAnswer: 1 },
-    { id: 49, level: 'C1', question: 'The issue _____ further investigation.', options: ['warrants', 'guarantees', 'ensures', 'assures'], correctAnswer: 0 },
+    // ===== B2 (Upper-Intermediate) =====
+    { id: 148, level: 'B2', question: "_____ the better team, we lost the match.", options: ["Despite being", "Despite of being", "Although", "Despite the fact"], correctAnswer: 0 },
+    { id: 149, level: 'B2', question: "If only I _____ richer.", options: ["am", "was", "were", "have been"], correctAnswer: 2 },
+    { id: 150, level: 'B2', question: "I am fed up _____ this exercise.", options: ["to do", "to doing", "with doing", "for doing"], correctAnswer: 2 },
+    { id: 151, level: 'B2', question: "By this time next year, I _____ all my exams.", options: ["will take", "will have taken", "have taken", "take"], correctAnswer: 1 },
+    { id: 152, level: 'B2', question: "They have put speed bumps on the road to _____ accidents.", options: ["prohibit", "prevent", "avoid", "forbid"], correctAnswer: 1 },
+    { id: 153, level: 'B2', question: "You _____ to use your mobile, so there's no point in leaving it on.", options: ["are allowed", "have", "aren't allowed", "can't"], correctAnswer: 2 },
+    { id: 154, level: 'B2', question: "It was _____ boring film that I fell asleep.", options: ["as", "so", "such", "such a"], correctAnswer: 3 },
+    { id: 155, level: 'B2', question: "She has been _____ of murdering her husband.", options: ["charged", "arrested", "blamed", "accused"], correctAnswer: 3 },
 ];
 
-export const levelOrder = ['A1', 'A2', 'A2+', 'B1', 'B1+', 'B2', 'C1'];
+// The grammar the school's placement test checks at each level. The speaking questions are
+// written to invite these structures, and the speaking evaluation judges grammar against them.
+export const schoolTestGrammar: Record<string, string> = {
+    'A1': 'to be, present simple (incl. doesn\'t), possessive \'s, object pronouns (them), there is/are, how often, like + -ing, from/at/on',
+    'A2': 'could (past ability), was/were born, past simple questions and negatives (didn\'t have), to + infinitive of purpose, interested in, would like something, present continuous now and for arrangements (What are you doing next weekend?)',
+    'A2+': 'so/neither, already / not yet, past continuous + past simple (was hoovering when I got home), going to (incl. negatives), will for promises, as … as, superlatives, possessive pronouns (yours)',
+    'B1': 'present perfect with for/since, present perfect continuous (How long have you been…?), yet, when + present for the future, would you mind + -ing, used to, phrasal verbs (take up), indirect questions (Could you tell me when the train leaves?), going to for evidence, should',
+    'B1+': 'present perfect passive (has been stolen), reported speech / tell someone to do, relative clauses with whose, second conditional, comparative adverbs (more carefully), third conditional, past perfect',
+    'B2': 'despite / although, if only / wish + past, fed up with + -ing, future perfect (will have taken), prevent, (not) be allowed to, such a … that, verb + preposition (accused of)',
+};
+
+export const levelOrder = ['A1', 'A2', 'A2+', 'B1', 'B1+', 'B2', 'C1', 'C2'];
 
 export const levelDetails: Record<string, { book: string; description: string; units: string }> = {
     'A1': { book: 'Speakout 3rd Edition - Starter', description: 'Beginner', units: 'Units 1-8' },
@@ -81,6 +102,7 @@ export const levelDetails: Record<string, { book: string; description: string; u
     'B1+': { book: 'Speakout 3rd Edition - Intermediate Plus', description: 'Intermediate Plus', units: 'Units 1-8' },
     'B2': { book: 'Speakout 3rd Edition - Upper-Intermediate', description: 'Upper-Intermediate', units: 'Units 1-8' },
     'C1': { book: 'Speakout 3rd Edition - Advanced', description: 'Advanced', units: 'Units 1-8' },
+    'C2': { book: 'Speakout 3rd Edition - Advanced', description: 'Proficiency', units: 'Units 1-8' },
 };
 
 export function calculateLevel(answers: Record<number, number>): { level: string; score: number; totalQuestions: number; levelScores: Record<string, { correct: number; total: number }> } {
@@ -97,20 +119,17 @@ export function calculateLevel(answers: Record<number, number>): { level: string
         }
     }
 
+    // The level is the highest one reached by passing every level on the way up (60% or more each).
     let detectedLevel = 'A1';
-    let totalCorrect = 0;
-    const totalQuestions = testQuestions.length;
-
     for (const level of levelOrder) {
         const { correct, total } = levelScores[level];
-        totalCorrect += correct;
-        const percentage = total > 0 ? (correct / total) * 100 : 0;
-        if (percentage >= 60) {
-            detectedLevel = level;
-        } else {
-            break;
-        }
+        if (total > 0 && (correct / total) * 100 >= 60) detectedLevel = level;
+        else break;
     }
+
+    // The score counts every correct answer in the whole test.
+    const totalCorrect = testQuestions.filter((q) => answers[q.id] === q.correctAnswer).length;
+    const totalQuestions = testQuestions.length;
 
     return { level: detectedLevel, score: totalCorrect, totalQuestions, levelScores };
 }

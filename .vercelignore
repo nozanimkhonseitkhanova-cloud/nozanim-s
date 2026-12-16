@@ -1,0 +1,8 @@
+# Not uploaded to Vercel: local data, old recordings and secrets.
+/storage
+/public/recordings
+/prisma/dev.db*
+/.env
+/.env.*
+/node_modules
+/.next

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getCurrentUser } from '@/lib/auth';
+import { isStudentTrack } from '@/lib/course-levels';
 
 export async function GET() {
     try {
@@ -41,11 +42,20 @@ export async function POST(request: NextRequest) {
         const user = await getCurrentUser();
         if (!user) return NextResponse.json({ error: 'Not authenticated' }, { status: 401 });
 
-        const { fullName, phone } = await request.json();
+        const { fullName, phone, age, schoolClass, track } = await request.json();
         if (!fullName) return NextResponse.json({ error: 'Student name is required' }, { status: 400 });
+        if (!Number.isInteger(age) || age < 3 || age > 100) {
+            return NextResponse.json({ error: 'Enter a valid student age' }, { status: 400 });
+        }
+        if (typeof schoolClass !== 'string' || !schoolClass.trim()) {
+            return NextResponse.json({ error: 'School class is required' }, { status: 400 });
+        }
+        if (!isStudentTrack(track)) {
+            return NextResponse.json({ error: 'Select a valid assessment track' }, { status: 400 });
+        }
 
         const student = await prisma.student.create({
-            data: { fullName, phone: phone || '', managerId: user.userId },
+            data: { fullName, phone: phone || '', age, schoolClass: schoolClass.trim(), track, managerId: user.userId },
         });
 
         return NextResponse.json({ student });
