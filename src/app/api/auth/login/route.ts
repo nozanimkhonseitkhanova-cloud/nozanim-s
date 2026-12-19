@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
-import { verifyPassword, createToken } from '@/lib/auth';
+import { verifyPassword, createToken, setAuthCookie } from '@/lib/auth';
 
 export async function POST(request: NextRequest) {
     try {
@@ -26,13 +26,7 @@ export async function POST(request: NextRequest) {
             user: { id: user.id, username: user.username, fullName: user.fullName, role: user.role }
         });
 
-        response.cookies.set('auth-token', token, {
-            httpOnly: true,
-            secure: false,
-            sameSite: 'lax',
-            maxAge: 60 * 60 * 24 * 7,
-            path: '/',
-        });
+        setAuthCookie(response, token);
 
         return response;
     } catch (error) {
