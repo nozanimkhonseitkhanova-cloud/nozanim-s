@@ -2,6 +2,17 @@
 
 AI-powered English speaking assessment platform for language schools. Evaluates students using **Speakout 3rd Edition** curriculum levels (A1–C1).
 
+## Two websites from one codebase
+
+| Site | What it is | Vercel project |
+|---|---|---|
+| SpeakLevel | Placement test and AI speaking assessment | `speaklevel` |
+| Activity Book | Speaking activities, ICQs and printable worksheets for every unit of Speakout 3rd Edition (A1 to C1–C2), with teacher feedback | `speaklevel-activity-book` (`NEXT_PUBLIC_APP_MODE=activity-book`) |
+
+Both sites share one Postgres (Neon) database, so teacher accounts and comments are shared. `src/proxy.ts` keeps each site to its own pages. Both Vercel projects are connected to this repo: a push to `main` deploys both sites automatically.
+
+To run the Activity Book locally: `NEXT_PUBLIC_APP_MODE=activity-book npm run dev`.
+
 ## Features
 
 - 🔐 **Manager Authentication** — Register/login system for managers
