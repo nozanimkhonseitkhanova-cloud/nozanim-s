@@ -14,6 +14,7 @@ import { stars3 } from './activities/stars-3';
 import { stars4 } from './activities/stars-4';
 import { stars5 } from './activities/stars-5';
 import { stars6 } from './activities/stars-6';
+import { project1 } from './activities/project-1';
 import { project2 } from './activities/project-2';
 import { project4 } from './activities/project-4';
 
@@ -35,6 +36,7 @@ const activitiesByBook: Record<string, BookActivities> = {
     'stars-4': stars4,
     'stars-5': stars5,
     'stars-6': stars6,
+    'project-1': project1,
     'project-2': project2,
     'project-4': project4,
 };
