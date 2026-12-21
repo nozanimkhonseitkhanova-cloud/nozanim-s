@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import Icons from '@/components/Icons';
-import { activityKey, books, getUnitActivities, levelClass } from '@/lib/activity-book';
+import { activityKey, books, getUnitActivities, levelClass, unitLabel } from '@/lib/activity-book';
 import { requireTeacher } from '@/lib/activity-book/require-teacher';
 import { prisma } from '@/lib/prisma';
 
@@ -133,7 +133,7 @@ export default async function FeedbackPage({ searchParams }: { searchParams: Pro
                         <form className="ab-search-row" method="get" style={{ marginBottom: 16 }}>
                             <select name="level" defaultValue={level} className="form-input" style={{ flex: '1 1 160px' }}>
                                 <option value="">All levels</option>
-                                {books.map((b) => <option key={b.slug} value={b.slug}>{b.level}</option>)}
+                                {books.map((b) => <option key={b.slug} value={b.slug}>{b.name}</option>)}
                             </select>
                             <select name="teacher" defaultValue={teacher} className="form-input" style={{ flex: '1 1 200px' }}>
                                 <option value="">All teachers</option>
@@ -173,7 +173,7 @@ export default async function FeedbackPage({ searchParams }: { searchParams: Pro
                                                     <>
                                                         <span className={`level-badge ${levelClass(ref.bookSlug)}`}>{ref.level}</span>
                                                         <Link href={`/activities/${ref.bookSlug}/${ref.unit}#${ref.activityId}`} className="ab-feedback-link">
-                                                            Unit {ref.unit}: {ref.unitTitle} — {ref.title}
+                                                            {unitLabel(ref.unit)}: {ref.unitTitle} — {ref.title}
                                                         </Link>
                                                     </>
                                                 ) : (

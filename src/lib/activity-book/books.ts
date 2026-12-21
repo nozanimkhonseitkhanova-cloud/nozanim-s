@@ -1,25 +1,17 @@
-import type { Book, Lesson, Unit } from './types';
+import type { Book } from './types';
+import { unit } from './outline';
+import { academyStars } from './books-academy-stars';
+import { project } from './books-project';
 
 // Unit outlines follow the Scope and Sequence pages of Pearson's Speakout 3rd Edition
 // (A1, A2, A2+, B1, B1+, B2 and C1-C2). Each lesson line is "code | title | grammar/function | vocabulary".
 // The B2+ outline could not be checked against Pearson's contents page (only lesson 1A was confirmed),
 // so that book is marked verified: false and the dashboard says so.
 
-function unit(number: number, title: string, vlog: string, lessons: string[]): Unit {
-    return {
-        number,
-        title,
-        vlog,
-        lessons: lessons.map((line): Lesson => {
-            const [code, lessonTitle, grammar, vocabulary = ''] = line.split('|').map((s) => s.trim());
-            return { code, title: lessonTitle, grammar, vocabulary };
-        }),
-    };
-}
 
-export const books: Book[] = [
+const speakout: Book[] = [
     {
-        slug: 'a1', level: 'A1', name: 'Speakout A1 (Beginner)', cefr: 'A1', verified: true,
+        slug: 'a1', series: 'speakout', level: 'A1', name: 'Speakout A1 (Beginner)', cefr: 'A1', verified: true,
         units: [
             unit(1, 'welcome!', 'Where are you from?', [
                 '1A | Hello | Present simple be: I, you | Hello and goodbye; countries and nationalities',
@@ -72,7 +64,7 @@ export const books: Book[] = [
         ],
     },
     {
-        slug: 'a2', level: 'A2', name: 'Speakout A2 (Elementary)', cefr: 'A2', verified: true,
+        slug: 'a2', series: 'speakout', level: 'A2', name: 'Speakout A2 (Elementary)', cefr: 'A2', verified: true,
         units: [
             unit(1, 'me and you', 'Who are you?', [
                 '1A | Hi! | Present simple: I, you, we, they | Jobs and studies',
@@ -125,7 +117,7 @@ export const books: Book[] = [
         ],
     },
     {
-        slug: 'a2-plus', level: 'A2+', name: 'Speakout A2+ (Pre-Intermediate)', cefr: 'A2+', verified: true,
+        slug: 'a2-plus', series: 'speakout', level: 'A2+', name: 'Speakout A2+ (Pre-Intermediate)', cefr: 'A2+', verified: true,
         units: [
             unit(1, 'my life', 'Where were you born and where do you live now?', [
                 '1A | Something in common | Questions | Common verbs; everyday activities',
@@ -178,7 +170,7 @@ export const books: Book[] = [
         ],
     },
     {
-        slug: 'b1', level: 'B1', name: 'Speakout B1 (Intermediate)', cefr: 'B1', verified: true,
+        slug: 'b1', series: 'speakout', level: 'B1', name: 'Speakout B1 (Intermediate)', cefr: 'B1', verified: true,
         units: [
             unit(1, 'people', 'How would your friends describe you?', [
                 '1A | Who are you? | Present simple and continuous; state verbs; adverbs of frequency | People and relationships; personality adjectives',
@@ -231,7 +223,7 @@ export const books: Book[] = [
         ],
     },
     {
-        slug: 'b1-plus', level: 'B1+', name: 'Speakout B1+ (Intermediate Plus)', cefr: 'B1+', verified: true,
+        slug: 'b1-plus', series: 'speakout', level: 'B1+', name: 'Speakout B1+ (Intermediate Plus)', cefr: 'B1+', verified: true,
         units: [
             unit(1, 'me & mine', 'What’s the best present you’ve ever received?', [
                 '1A | The story of me | Narrative tenses | Describing possessions; materials',
@@ -284,7 +276,7 @@ export const books: Book[] = [
         ],
     },
     {
-        slug: 'b2', level: 'B2', name: 'Speakout B2 (Upper-Intermediate)', cefr: 'B2', verified: true,
+        slug: 'b2', series: 'speakout', level: 'B2', name: 'Speakout B2 (Upper-Intermediate)', cefr: 'B2', verified: true,
         units: [
             unit(1, 'identity', 'Who do you take after in your family?', [
                 '1A | My ID | Present perfect simple and continuous | Personality adjectives; suffixes',
@@ -337,7 +329,8 @@ export const books: Book[] = [
         ],
     },
     {
-        slug: 'b2-plus', level: 'B2+', name: 'Speakout B2+ (Upper-Intermediate Plus)', cefr: 'B2+', verified: false,
+        slug: 'b2-plus', series: 'speakout', level: 'B2+', name: 'Speakout B2+ (Upper-Intermediate Plus)', cefr: 'B2+', verified: false,
+        note: 'The B2+ unit titles and lessons here could not be checked against Pearson’s contents page (only lesson 1A was confirmed). Check them against your copy of the book before using them.',
         units: [
             unit(1, 'connections', 'How did you meet your best friend?', [
                 '1A | New friends | Describing past and present habits | Relationships; phrasal verbs: friendships',
@@ -382,7 +375,7 @@ export const books: Book[] = [
         ],
     },
     {
-        slug: 'c1-c2', level: 'C1–C2', name: 'Speakout C1–C2 (Advanced)', cefr: 'C1–C2', verified: true,
+        slug: 'c1-c2', series: 'speakout', level: 'C1–C2', name: 'Speakout C1–C2 (Advanced)', cefr: 'C1–C2', verified: true,
         units: [
             unit(1, 'learning', 'What’s one thing you think everyone should learn to do?', [
                 '1A | Is that a fact? | Conditional forms | Describing attitudes; idioms',
@@ -435,3 +428,6 @@ export const books: Book[] = [
         ],
     },
 ];
+
+/** Every book, in the order shown on the home page: adults, then young learners, then teens. */
+export const books: Book[] = [...speakout, ...academyStars, ...project];

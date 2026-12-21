@@ -1,0 +1,360 @@
+import type { BookActivities } from '../types';
+
+// Academy Stars 3, units 1–5 (A1 Movers, children about 8–9).
+
+export const stars3Part1: BookActivities = {
+    1: [
+        {
+            id: 'grammar', title: 'Every day or right now?', focus: 'Grammar', languagePoint: 'Present simple or present continuous?',
+            format: 'Sorting race and mime', interaction: 'Teams, then pairs', minutes: 20, lesson: 'Grammar',
+            aim: 'Children choose present simple for routines and present continuous for actions happening now.',
+            prep: ['Print the sentence strips (one set per team).', 'Write two headings on the board: Every day / Now.'],
+            language: ['He plays football every Monday.', 'He’s watching a film now.', 'First, … then, … after that, …'],
+            steps: [
+                'Mime brushing your teeth. Say: “I brush my teeth every morning. Look! I’m brushing my teeth now!”',
+                'Point out the signal words: every day, on Mondays, usually → present simple; now, look!, at the moment → present continuous.',
+                'Teams sort the sentence strips into Every day and Now. The first correct team wins.',
+                'Pairs: child A mimes a school action. Child B says two sentences: “You’re reading now. You read every day at school.”',
+                'Finish: children tell a partner their morning with first, then, after that.',
+            ],
+            icqs: [['“Now”: plays or is playing?', 'Is playing.'], ['“Every Monday”: plays or is playing?', 'Plays.'], ['Mime or say first?', 'Mime first.']],
+            worksheet: {
+                title: 'Every day or right now?',
+                instructions: 'Sort the sentences. Then complete the gaps.',
+                sections: [
+                    { heading: 'Sentence strips (cut up)', kind: 'cards', items: ['She reads books every day.', 'Look! She’s reading a comic.', 'We play tennis on Fridays.', 'We’re playing tennis now.', 'He usually walks to school.', 'He’s walking to the bus stop at the moment.'] },
+                    { heading: 'Complete', kind: 'list', items: ['I ___ (write) in my notebook every day.', 'Look! Tom ___ (paint) a picture.', 'They ___ (study) English on Tuesdays.', 'Shh! The baby ___ (sleep).'] },
+                ],
+                answerKey: ['write', 'is painting', 'study', 'is sleeping'],
+            },
+        },
+        {
+            id: 'language', title: 'Good at bingo', focus: 'Grammar', languagePoint: 'good at / not good at + nouns',
+            format: 'Find someone who bingo', interaction: 'Whole class mingle', minutes: 15, lesson: 'Language in use',
+            aim: 'Children ask Are you good at …? and talk about school subjects and skills.',
+            prep: ['One bingo card per child.'],
+            language: ['Are you good at maths? – Yes, I am. / No, I’m not.', 'I’m good at English. I’m not good at PE.'],
+            steps: [
+                'Tell the class: “I’m good at art. I’m not good at PE!”',
+                'Teach the subjects on the card: maths, English, science, art, music, PE, computers, geography.',
+                'Children walk and ask: “Are you good at …?” “Yes” → write the name in the square.',
+                'The first child with a line shouts “Bingo!” and reads the names: “Ali is good at maths.”',
+            ],
+            icqs: [['Write a name for yes or no?', 'Yes.'], ['One name in each square or many?', 'One.'], ['A line: shout what?', 'Bingo!']],
+            worksheet: {
+                title: 'Good at bingo',
+                instructions: 'Ask: Are you good at …? Write a name for “Yes, I am.”',
+                sections: [
+                    { heading: 'Bingo card', kind: 'table', columns: ['', '', ''], rows: [['maths', 'English', 'science'], ['art', 'music', 'PE'], ['computers', 'geography', 'singing']] },
+                    { heading: 'Write about you', kind: 'list', items: ['I’m good at ___.', 'I’m not good at ___.'] },
+                ],
+            },
+        },
+        {
+            id: 'speaking', title: 'Our class chant', focus: 'Functional language', languagePoint: 'Say a chant; school words and verbs',
+            format: 'Chant writing and performance', interaction: 'Groups of four', minutes: 20, lesson: 'Speaking',
+            aim: 'Children practise school verbs with rhythm and write their own chant verse.',
+            prep: ['Write the model chant on the board.', 'Optional: a drum or clapping rhythm.'],
+            language: ['Read, write, listen and draw,', 'In our class we learn some more!', 'First we read, then we write …'],
+            steps: [
+                'Clap a rhythm and say the model chant. Children join in with actions.',
+                'Groups change the verbs to make a new verse.',
+                'Groups practise with claps and actions.',
+                'Each group performs. The class copies the actions.',
+            ],
+            icqs: [['Change the verbs or the rhythm?', 'The verbs.'], ['Clap and do actions: yes or no?', 'Yes.'], ['Perform alone or in your group?', 'In my group.']],
+            worksheet: {
+                title: 'Our class chant',
+                instructions: 'Read the chant. Write a new verse with your group.',
+                sections: [
+                    { heading: 'Model chant', kind: 'box', items: ['Read, write, listen and draw,', 'In our class we learn some more!', 'First we read, then we write,', 'Then we draw a kite – that’s right!'] },
+                    { heading: 'School verbs', kind: 'box', items: ['read', 'write', 'listen', 'draw', 'count', 'spell', 'sing', 'paint', 'study', 'answer'] },
+                    { heading: 'Our verse', kind: 'lines', lines: 4 },
+                ],
+            },
+        },
+    ],
+    2: [
+        {
+            id: 'grammar', title: 'Chore frequency line', focus: 'Grammar', languagePoint: 'Adverbs of frequency: always, usually, sometimes, hardly ever, never',
+            format: 'Human line and true / false', interaction: 'Whole class, then pairs', minutes: 15, lesson: 'Grammar',
+            aim: 'Children use adverbs of frequency in the right place to talk about chores.',
+            prep: ['Five adverb signs (always → never) on a wall from left to right.', 'Chore picture cards.'],
+            language: ['I always make my bed.', 'I sometimes wash the dishes.', 'I hardly ever tidy my room.', 'I never cook dinner.'],
+            steps: [
+                'Read a chore: “Make your bed.” Children stand under the sign that is true for them.',
+                'Ask children in each place: “I usually make my bed.” Show the word order on the board.',
+                'Repeat with five chores.',
+                'Pairs: write three true and one false sentence. The partner guesses the false one.',
+            ],
+            icqs: [['“Never”: 0% or 100%?', '0%.'], ['Stand under the true sign or the fun sign?', 'The true sign.'], ['How many false sentences?', 'One.']],
+            worksheet: {
+                title: 'Chore frequency',
+                instructions: 'Put the words in order. Then write about you.',
+                sections: [
+                    { heading: 'Adverbs', kind: 'box', items: ['always 100%', 'usually', 'sometimes', 'hardly ever', 'never 0%'] },
+                    { heading: 'Order the words', kind: 'list', items: ['always / I / my bed / make', 'washes / the dishes / sometimes / she', 'never / we / dinner / cook', 'hardly ever / tidies / his room / he'] },
+                    { heading: 'About me (3 true, 1 false)', kind: 'lines', lines: 4 },
+                ],
+                answerKey: ['I always make my bed.', 'She sometimes washes the dishes.', 'We never cook dinner.', 'He hardly ever tidies his room.'],
+            },
+        },
+        {
+            id: 'language', title: 'How often? Class survey', focus: 'Grammar', languagePoint: 'How often do you …? Once a week / twice a month',
+            format: 'Survey and bar chart', interaction: 'Groups of four', minutes: 20, lesson: 'Language in use',
+            aim: 'Children ask How often …? and answer with frequency expressions.',
+            prep: ['One survey sheet per group.', 'Squared paper for a bar chart.'],
+            language: ['How often do you watch a film? – Once a month.', 'Twice a week. / Every day. / Never.'],
+            steps: [
+                'Model: “How often do you eat breakfast?” – “Every day.” Teach once, twice, three times.',
+                'Each group member chooses one question from the sheet.',
+                'Children ask everyone in the class their question and make tally marks.',
+                'Groups draw a bar chart and tell the class one result: “Eight children watch a film once a month.”',
+            ],
+            icqs: [['One question each or all questions?', 'One question each.'], ['Make tally marks or write sentences?', 'Tally marks.'], ['Tell one result or all results?', 'One result.']],
+            worksheet: {
+                title: 'How often?',
+                instructions: 'Choose a question. Ask the class. Make tally marks.',
+                sections: [
+                    { heading: 'Questions', kind: 'list', items: ['How often do you watch a film?', 'How often do you help with the cooking?', 'How often do you eat breakfast?', 'How often do you visit your grandparents?'] },
+                    { heading: 'Results', kind: 'table', columns: ['every day', 'once / twice a week', 'once a month', 'never'], rows: [['', '', '', '']] },
+                ],
+            },
+        },
+        {
+            id: 'speaking', title: 'My home life presentation', focus: 'Functional language', languagePoint: 'Give a presentation',
+            format: 'Mini presentations in groups', interaction: 'Groups of four', minutes: 20, lesson: 'Speaking',
+            aim: 'Children give a short, organised presentation about chores and free time at home.',
+            prep: ['One planning sheet per child.'],
+            language: ['Hello, everyone. Today I want to talk about my home.', 'First, … Next, … Finally, …', 'Thank you for listening. Any questions?'],
+            steps: [
+                'Give a one-minute model presentation. Children count the sentences you say.',
+                'Show the start and end phrases. Children plan with the sheet.',
+                'In groups, each child presents. The group listens for one fact.',
+                'Each listener asks one question.',
+            ],
+            icqs: [['Read every word or look at your friends?', 'Look at my friends.'], ['Listeners: talk or listen?', 'Listen.'], ['How many questions each listener?', 'One.']],
+            worksheet: {
+                title: 'My home life',
+                instructions: 'Plan your presentation. Use the phrases.',
+                sections: [
+                    { heading: 'Phrases', kind: 'box', items: ['Hello, everyone. Today I want to talk about …', 'First, … Next, … Finally, …', 'Thank you for listening. Any questions?'] },
+                    { heading: 'My plan', kind: 'table', columns: ['Part', 'My notes'], rows: [['Chores I always do', ''], ['Chores I never do', ''], ['Free time', '']] },
+                ],
+            },
+        },
+    ],
+    3: [
+        {
+            id: 'grammar', title: 'Yesterday and today faces', focus: 'Grammar', languagePoint: 'to be: present simple or past simple?',
+            format: 'Picture pairs and change game', interaction: 'Pairs', minutes: 15, lesson: 'Grammar',
+            aim: 'Children compare people yesterday and today with was / were and is / are.',
+            prep: ['Print the picture pairs (one set per pair).'],
+            language: ['Yesterday she was sad. Today she’s happy.', 'Yesterday they were at the library. Today they’re at the park.'],
+            steps: [
+                'Draw a sad face and a happy face. Say the model sentence.',
+                'Pairs get picture pairs (yesterday / today). They say two sentences for each pair.',
+                'Pairs write four sentences.',
+                'Game: change three things in the classroom while children close their eyes. They say: “The ruler was on the desk. Now it’s on the chair!”',
+            ],
+            icqs: [['Yesterday: is or was?', 'Was.'], ['Today: are or were?', 'Are.'], ['Eyes open or closed when I change things?', 'Closed.']],
+            worksheet: {
+                title: 'Yesterday and today',
+                instructions: 'Look at the cards. Write was / were and is / are.',
+                sections: [
+                    { heading: 'Picture pairs (cut up)', kind: 'cards', items: ['Kim: sad → happy', 'Tom and Ben: at the library → at the park', 'Grandpa: tired → strong', 'The shop: closed → open'] },
+                    { heading: 'Complete', kind: 'list', items: ['Yesterday Kim ___ sad. Today she ___ happy.', 'Yesterday they ___ at the library. Today they ___ at the park.', 'Yesterday Grandpa ___ tired. Today he ___ strong.'] },
+                ],
+                answerKey: ['was, ’s / is', 'were, ’re / are', 'was, ’s / is'],
+            },
+        },
+        {
+            id: 'language', title: 'Where were you? Town alibi game', focus: 'Grammar', languagePoint: 'Wh- questions with was / were',
+            format: 'Alibi detective game', interaction: 'Groups of four', minutes: 20, lesson: 'Language in use',
+            aim: 'Children ask Where / Who / What time …? with was / were to find who is telling the truth.',
+            prep: ['Alibi cards: two suspects have the same alibi; one has a different one.'],
+            language: ['Where were you on Saturday? – I was at the cinema.', 'Who were you with? – I was with my cousin.', 'What time were you there?'],
+            steps: [
+                'Tell the story: “The cake from the café is missing! Where were you on Saturday at three o’clock?”',
+                'In each group, one child is the detective. The others get alibi cards.',
+                'The detective asks each suspect the three questions and takes notes.',
+                'The detective finds the person whose answers are different.',
+                'Change the detective and play again with new cards.',
+            ],
+            icqs: [['Show your card or keep it secret?', 'Keep it secret.'], ['The detective asks how many questions?', 'Three.'], ['Find the same answers or the different answer?', 'The different answer.']],
+            worksheet: {
+                title: 'Town alibis',
+                instructions: 'Detective: ask the questions and take notes.',
+                sections: [
+                    { heading: 'Alibi cards (cut up)', kind: 'cards', items: ['At the cinema · with my cousin · at three o’clock', 'At the cinema · with my cousin · at three o’clock', 'At the library · with my aunt · at three o’clock', 'At the sports centre · with my uncle · at four o’clock'] },
+                    { heading: 'Detective notes', kind: 'table', columns: ['Suspect', 'Where?', 'Who with?', 'What time?'], rows: [['1', '', '', ''], ['2', '', '', ''], ['3', '', '', '']] },
+                ],
+            },
+        },
+        {
+            id: 'speaking', title: 'Town treasure hunt', focus: 'Functional language', languagePoint: 'Provide sequenced information; places around town',
+            format: 'Map route dictation', interaction: 'Pairs', minutes: 15, lesson: 'Speaking',
+            aim: 'Children describe a route around town in order with first, then, next, finally.',
+            prep: ['One town map per child.'],
+            language: ['First, go to the bank.', 'Then, go past the market.', 'Next, the treasure is next to the bus station.', 'Finally, …'],
+            steps: [
+                'Draw a simple route and describe it with first, then, next, finally.',
+                'Children secretly draw a treasure on their map and plan a route with four places.',
+                'Pairs: A gives the route in order. B follows with a pencil and finds the treasure.',
+                'Swap.',
+            ],
+            icqs: [['How many places in your route?', 'Four.'], ['Show your map or describe the route?', 'Describe the route.'], ['Use “first” at the start or the end?', 'At the start.']],
+            worksheet: {
+                title: 'Town treasure hunt',
+                instructions: 'Draw a treasure. Tell your partner the route.',
+                sections: [
+                    { heading: 'Places', kind: 'box', items: ['bank', 'market', 'bus station', 'hospital', 'library', 'square', 'car park', 'supermarket'] },
+                    { heading: 'Sequence words', kind: 'box', items: ['First, …', 'Then, …', 'Next, …', 'Finally, …'] },
+                    { heading: 'My route', kind: 'lines', lines: 4 },
+                ],
+            },
+        },
+    ],
+    4: [
+        {
+            id: 'grammar', title: 'Safari picnic basket', focus: 'Grammar', languagePoint: 'Countable and uncountable nouns with some / any',
+            format: 'Packing game', interaction: 'Groups', minutes: 15, lesson: 'Grammar',
+            aim: 'Children use some and any with countable and uncountable food and tableware.',
+            prep: ['Food and tableware cards (one set per group): water, bread, cheese, juice, apples, bowls, cups, spoons.'],
+            language: ['There’s some water.', 'There are some apples.', 'There isn’t any juice.', 'Are there any spoons?'],
+            steps: [
+                'Show bread (uncountable) and apples (countable). Sort a few cards with the class.',
+                'Groups get the cards and an empty “basket” (a paper square).',
+                'A child puts three cards in the basket. The others close their eyes and then ask: “Is there any juice?” “Are there any cups?”',
+                'They guess all three items.',
+                'Children sort the cards in a table on the sheet.',
+            ],
+            icqs: [['Water: “some water” or “some waters”?', 'Some water.'], ['Questions: “some” or “any”?', 'Any.'], ['Put how many cards in the basket?', 'Three.']],
+            worksheet: {
+                title: 'Safari picnic basket',
+                instructions: 'Sort the words. Then complete the sentences.',
+                sections: [
+                    { heading: 'Words', kind: 'box', items: ['water', 'bread', 'cheese', 'juice', 'apples', 'bowls', 'cups', 'spoons', 'rice', 'sandwiches'] },
+                    { heading: 'Sort', kind: 'table', columns: ['Countable (apples)', 'Uncountable (water)'], rows: [['', ''], ['', ''], ['', ''], ['', ''], ['', '']] },
+                    { heading: 'Complete', kind: 'list', items: ['There’s ___ water.', 'There aren’t ___ cups.', 'Is there ___ cheese?', 'There are ___ sandwiches.'] },
+                ],
+                answerKey: ['Countable: apples, bowls, cups, spoons, sandwiches', 'Uncountable: water, bread, cheese, juice, rice', 'some', 'any', 'any', 'some'],
+            },
+        },
+        {
+            id: 'language', title: 'How much? How many? Camp kitchen', focus: 'Grammar', languagePoint: 'How much / How many …? There’s / There are …',
+            format: 'Information gap', interaction: 'Pairs (A and B)', minutes: 15, lesson: 'Language in use',
+            aim: 'Children ask How much / How many and answer with quantities.',
+            prep: ['Print the A and B camp kitchen cards.'],
+            language: ['How much spinach is there? – There’s a lot.', 'How many eggs are there? – There are six.', 'There isn’t much milk.'],
+            steps: [
+                'Show the rule: How many + countable (eggs); How much + uncountable (milk).',
+                'A and B have different camp kitchen pictures with quantities. They keep them secret.',
+                'A asks about B’s food and writes the answers, then B asks.',
+                'Together, pairs decide what they need to buy for the safari.',
+            ],
+            icqs: [['Milk: “how much” or “how many”?', 'How much.'], ['Eggs: “how much” or “how many”?', 'How many.'], ['Look at your partner’s card?', 'No.']],
+            worksheet: {
+                title: 'Camp kitchen',
+                instructions: 'Ask your partner. Write the answers. What do you need to buy?',
+                sections: [
+                    { heading: 'Student A kitchen', kind: 'box', items: ['eggs: 6', 'milk: a lot', 'bananas: 2', 'rice: a little'] },
+                    { heading: 'Student B kitchen', kind: 'box', items: ['spinach: a lot', 'tomatoes: 10', 'water: a little', 'bread: 1 loaf'] },
+                    { heading: 'My partner’s kitchen', kind: 'table', columns: ['Food', 'How much / how many?'], rows: [['', ''], ['', ''], ['', ''], ['', '']] },
+                    { heading: 'We need to buy …', kind: 'lines', lines: 2 },
+                ],
+            },
+        },
+        {
+            id: 'speaking', title: 'Plan our safari', focus: 'Functional language', languagePoint: 'Give suggestions and make a plan',
+            format: 'Group planning task', interaction: 'Groups of four', minutes: 20, lesson: 'Speaking',
+            aim: 'Children make suggestions and agree on a plan for a safari day.',
+            prep: ['One planning sheet per group.', 'Safari animal pictures.'],
+            language: ['Let’s take some water.', 'What about going in the morning?', 'Why don’t we take a camera?', 'Good idea! / I’m not sure.'],
+            steps: [
+                'Show safari photos. Ask: “What do we need for a safari?”',
+                'Teach the suggestion phrases and answers.',
+                'Groups plan: what to take, what time to go, which animals to see, what to eat.',
+                'Each group presents its plan. The class votes for the best safari.',
+            ],
+            icqs: [['Everyone makes suggestions or one leader?', 'Everyone.'], ['How many parts of the plan?', 'Four.'], ['Vote for your group or another group?', 'Another group.']],
+            worksheet: {
+                title: 'Our safari plan',
+                instructions: 'Make suggestions. Agree. Write your plan.',
+                sections: [
+                    { heading: 'Phrases', kind: 'box', items: ['Let’s …', 'What about …ing?', 'Why don’t we …?', 'Good idea!', 'I’m not sure.'] },
+                    { heading: 'Our plan', kind: 'table', columns: ['Question', 'Our answer'], rows: [['What do we take?', ''], ['What time do we start?', ''], ['Which animals do we want to see?', ''], ['What do we eat?', '']] },
+                ],
+            },
+        },
+    ],
+    5: [
+        {
+            id: 'grammar', title: 'Grandpa’s band story', focus: 'Grammar', languagePoint: 'Past simple regular verbs',
+            format: 'Running dictation', interaction: 'Pairs', minutes: 20, lesson: 'Grammar',
+            aim: 'Children read, remember and write a short past story with regular verbs.',
+            prep: ['Stick the story on the wall outside the classroom or at the back.'],
+            language: ['Yesterday Grandpa played the drums.', 'He listened to old songs.', 'We danced and laughed.'],
+            steps: [
+                'Pairs: one runner, one writer.',
+                'The runner reads a line on the wall, runs back and says it. The writer writes.',
+                'Swap roles after three lines.',
+                'Pairs check with the story. Then underline the -ed verbs.',
+                'Teach the three -ed sounds: played /d/, danced /t/, painted /ɪd/.',
+            ],
+            icqs: [['The runner writes or speaks?', 'Speaks.'], ['Take the paper to your desk?', 'No.'], ['Swap after how many lines?', 'Three.']],
+            worksheet: {
+                title: 'Grandpa’s band',
+                instructions: 'Running dictation: read, remember, say, write.',
+                sections: [
+                    { heading: 'The story (stick on the wall)', kind: 'box', items: ['Yesterday my family visited Grandpa.', 'He played the drums for us.', 'My sister played the guitar.', 'We listened to old songs.', 'Grandma started to sing.', 'We all danced and laughed.'] },
+                    { heading: 'Write the story', kind: 'lines', lines: 6 },
+                    { heading: 'Sort the -ed sounds', kind: 'table', columns: ['/d/ played', '/t/ danced', '/ɪd/ visited'], rows: [['', '', ''], ['', '', '']] },
+                ],
+                answerKey: ['/d/: played, listened', '/t/: danced, laughed', '/ɪd/: visited, started'],
+            },
+        },
+        {
+            id: 'language', title: 'Did you like painting? Kindergarten memories', focus: 'Grammar', languagePoint: 'Past simple yes / no questions: Did you …? Yes, I did.',
+            format: 'Find someone who', interaction: 'Whole class mingle', minutes: 15, lesson: 'Language in use',
+            aim: 'Children ask Did you …? questions about when they were small.',
+            prep: ['One sheet per child.'],
+            language: ['Did you like painting at kindergarten? – Yes, I did. / No, I didn’t.', 'Did you play with toy cars?'],
+            steps: [
+                'Show a photo of yourself as a child (or a drawing). Children ask: “Did you like …?”',
+                'Show the rule: Did you + verb (no -ed).',
+                'Children mingle and find a name for each line.',
+                'Feedback: “Sara liked dressing up at kindergarten.”',
+            ],
+            icqs: [['After “Did you”: “play” or “played”?', 'Play.'], ['“No, I didn’t”: write the name?', 'No.'], ['Walk or sit?', 'Walk.']],
+            worksheet: {
+                title: 'Kindergarten memories',
+                instructions: 'Ask: Did you …? Write a name for “Yes, I did.”',
+                sections: [
+                    { heading: 'Find someone who …', kind: 'table', columns: ['Question', 'Name'], rows: [['Did you like painting?', ''], ['Did you play with toy cars?', ''], ['Did you like dressing up?', ''], ['Did you play the drums?', ''], ['Did you dance at parties?', ''], ['Did you cry on the first day?', '']] },
+                ],
+            },
+        },
+        {
+            id: 'speaking', title: 'Family band interview', focus: 'Functional language', languagePoint: 'Ask and answer questions about family; musical instruments',
+            format: 'Interview and report', interaction: 'Pairs', minutes: 15, lesson: 'Speaking',
+            aim: 'Children ask a partner about family members, instruments and dressing up.',
+            prep: ['Instrument picture cards on the board.'],
+            language: ['Who plays an instrument in your family? – My uncle plays the guitar.', 'Does your sister play the piano?', 'Did your dad dress up at parties?'],
+            steps: [
+                'Teach the instruments: drums, guitar, piano, violin, trumpet, flute, recorder.',
+                'Pairs interview each other with the questions on the sheet and take notes.',
+                'Each child tells the class one fact about the partner’s family: “Ali’s grandpa plays the violin.”',
+            ],
+            icqs: [['Take notes or full sentences?', 'Notes.'], ['Talk about your family or your partner’s family at the end?', 'My partner’s family.'], ['How many facts to the class?', 'One.']],
+            worksheet: {
+                title: 'Family band interview',
+                instructions: 'Ask your partner. Write notes.',
+                sections: [
+                    { heading: 'Questions', kind: 'table', columns: ['Question', 'Notes'], rows: [['Who plays an instrument in your family?', ''], ['What instrument?', ''], ['Did anyone in your family play in a band?', ''], ['Do you like dressing up?', '']] },
+                    { heading: 'Instruments', kind: 'box', items: ['drums', 'guitar', 'piano', 'violin', 'trumpet', 'flute', 'recorder'] },
+                ],
+            },
+        },
+    ],
+};

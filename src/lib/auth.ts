@@ -1,6 +1,7 @@
 import jwt from 'jsonwebtoken';
 import bcrypt from 'bcryptjs';
 import { cookies } from 'next/headers';
+import { io } from 'next/cache';
 import type { NextResponse } from 'next/server';
 
 export const AUTH_COOKIE = 'auth-token';
@@ -60,5 +61,7 @@ export async function getCurrentUser(): Promise<JWTPayload | null> {
     const cookieStore = await cookies();
     const token = cookieStore.get(AUTH_COOKIE)?.value;
     if (!token) return null;
+    // Checking the token's expiry reads the current time, which must happen per request, not in a prerender.
+    await io();
     return verifyToken(token);
 }

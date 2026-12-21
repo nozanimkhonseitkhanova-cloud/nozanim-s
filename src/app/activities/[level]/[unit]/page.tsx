@@ -4,7 +4,7 @@ import Icons from '@/components/Icons';
 import ActivityComments from '@/components/activity-book/ActivityComments';
 import WorksheetView from '@/components/activity-book/WorksheetView';
 import { requireTeacher } from '@/lib/activity-book/require-teacher';
-import { activityKey, books, focusClass, getBook, getUnit, getUnitActivities, levelClass, parseUnitNumber } from '@/lib/activity-book';
+import { activityKey, books, focusClass, getBook, getUnit, getUnitActivities, levelClass, parseUnitNumber, unitLabel, lessonLabel } from '@/lib/activity-book';
 
 export function generateStaticParams() {
     return books.flatMap((b) => b.units.map((u) => ({ level: b.slug, unit: String(u.number) })));
@@ -15,7 +15,7 @@ export default async function UnitDashboard({ params }: { params: Promise<{ leve
     const { level, unit: unitParam } = await params;
     const book = getBook(level);
     const unitNumber = parseUnitNumber(unitParam);
-    const unit = book && unitNumber ? getUnit(book, unitNumber) : undefined;
+    const unit = book && unitNumber !== null ? getUnit(book, unitNumber) : undefined;
     if (!book || !unit) notFound();
 
     const activities = getUnitActivities(book.slug, unit.number);
@@ -30,19 +30,17 @@ export default async function UnitDashboard({ params }: { params: Promise<{ leve
                 <div>
                     <div className="ab-title-row">
                         <span className={`level-badge ${levelClass(book.slug)}`}>{book.level}</span>
-                        <h1 className="dashboard-title">Unit {unit.number}: {unit.title}</h1>
+                        <h1 className="dashboard-title">{unit.number === 0 ? unit.title : `${unitLabel(unit.number)}: ${unit.title}`}</h1>
                     </div>
-                    <p className="ab-subtitle">Warm-up question (VLOGS): <em>{unit.vlog}</em></p>
+                    <p className="ab-subtitle">{book.series === 'speakout' ? 'Warm-up question (VLOGS)' : 'Warm-up question'}: <em>{unit.warmup}</em></p>
                 </div>
                 <div className="ab-unit-nav">
-                    {prev && <Link className="btn btn-secondary btn-sm" href={`/activities/${book.slug}/${prev.number}`}><Icons.ArrowLeft size={14} /> Unit {prev.number}</Link>}
-                    {next && <Link className="btn btn-secondary btn-sm" href={`/activities/${book.slug}/${next.number}`}>Unit {next.number} <Icons.ArrowRight size={14} /></Link>}
+                    {prev && <Link className="btn btn-secondary btn-sm" href={`/activities/${book.slug}/${prev.number}`}><Icons.ArrowLeft size={14} /> {unitLabel(prev.number)}</Link>}
+                    {next && <Link className="btn btn-secondary btn-sm" href={`/activities/${book.slug}/${next.number}`}>{unitLabel(next.number)} <Icons.ArrowRight size={14} /></Link>}
                 </div>
             </div>
 
-            {!book.verified && (
-                <div className="provisional-warning ab-warning">This B2+ unit outline has not been checked against Pearson’s contents page. Check lesson topics with your book.</div>
-            )}
+            {!book.verified && book.note && <div className="provisional-warning ab-warning">{book.note}</div>}
 
             <div className="ab-overview">
                 <div className="card ab-lessons">
@@ -89,7 +87,7 @@ export default async function UnitDashboard({ params }: { params: Promise<{ leve
                                 <span className="ab-tag">{a.format}</span>
                                 <span className="ab-tag"><Icons.Clock size={12} /> {a.minutes} min</span>
                                 <span className="ab-tag"><Icons.Users size={12} /> {a.interaction}</span>
-                                <span className="ab-tag">Lesson {a.lesson}</span>
+                                <span className="ab-tag">{lessonLabel(a.lesson)}</span>
                             </div>
                             <h2 className="ab-activity-title">{i + 1}. {a.title}</h2>
                             <p className="ab-language-point">{a.languagePoint}</p>
@@ -126,7 +124,7 @@ export default async function UnitDashboard({ params }: { params: Promise<{ leve
 
                     <details className="ab-preview">
                         <summary>Preview worksheet{a.worksheet.answerKey ? ' and answer key' : ''}</summary>
-                        <WorksheetView worksheet={a.worksheet} showKey meta={`${book.level} · Unit ${unit.number} · ${a.languagePoint}`} />
+                        <WorksheetView worksheet={a.worksheet} showKey meta={`${book.level} · ${unitLabel(unit.number)} · ${a.languagePoint}`} />
                     </details>
 
                     <ActivityComments

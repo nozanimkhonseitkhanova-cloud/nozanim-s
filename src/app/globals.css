@@ -1951,3 +1951,11 @@ button.ab-star { cursor: pointer; font-size: 20px; }
 .ab-feedback-link { color: var(--accent-blue); text-decoration: none; font-weight: 600; }
 .ab-feedback-link:hover { text-decoration: underline; }
 .ab-comment .ab-stars { color: #f6ad55; }
+
+/* Activity Book — courses (Speakout, Academy Stars, Project) */
+.level-badge.stars { background: rgba(246, 173, 85, 0.15); color: #f6ad55; border-color: rgba(246, 173, 85, 0.35); }
+.level-badge.teens { background: rgba(72, 187, 120, 0.15); color: #48bb78; border-color: rgba(72, 187, 120, 0.35); }
+.ab-series { margin-top: 36px; }
+.ab-series-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ab-series-title { font-size: 20px; font-weight: 800; }
+.ab-series-text { margin: 6px 0 16px; }

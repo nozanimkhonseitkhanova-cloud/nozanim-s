@@ -10,9 +10,9 @@ const inter = Inter({ subsets: ["latin", "cyrillic"], variable: "--font-inter", 
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
 export const metadata: Metadata = {
-  title: isActivityBookSite ? "Activity Book — Speakout 3rd Edition" : "SpeakLevel — English Speaking Assessment",
+  title: isActivityBookSite ? "Activity Book — Speakout, Academy Stars & Project" : "SpeakLevel — English Speaking Assessment",
   description: isActivityBookSite
-    ? "Speaking activities and printable worksheets for every unit of Speakout 3rd Edition."
+    ? "Speaking activities and printable worksheets for every unit of Speakout, Academy Stars and Project."
     : "AI-powered English speaking assessment platform for language schools. Placement tests and speaking evaluation based on Speakout 3rd Edition.",
   applicationName: siteName,
   appleWebApp: {

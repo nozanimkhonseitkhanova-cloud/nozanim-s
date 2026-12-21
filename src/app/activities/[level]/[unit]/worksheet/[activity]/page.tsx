@@ -4,7 +4,7 @@ import Icons from '@/components/Icons';
 import PrintButton from '@/components/activity-book/PrintButton';
 import WorksheetView from '@/components/activity-book/WorksheetView';
 import { requireTeacher } from '@/lib/activity-book/require-teacher';
-import { books, getBook, getUnit, getUnitActivities, parseUnitNumber } from '@/lib/activity-book';
+import { books, getBook, getUnit, getUnitActivities, parseUnitNumber, unitLabel } from '@/lib/activity-book';
 
 export function generateStaticParams() {
     return books.flatMap((b) => b.units.flatMap((u) =>
@@ -17,11 +17,11 @@ export default async function WorksheetPage({ params }: { params: Promise<{ leve
     const { level, unit: unitParam, activity: activityId } = await params;
     const book = getBook(level);
     const unitNumber = parseUnitNumber(unitParam);
-    const unit = book && unitNumber ? getUnit(book, unitNumber) : undefined;
+    const unit = book && unitNumber !== null ? getUnit(book, unitNumber) : undefined;
     const activity = book && unit ? getUnitActivities(book.slug, unit.number).find((a) => a.id === activityId) : undefined;
     if (!book || !unit || !activity) notFound();
 
-    const meta = `Speakout ${book.level} · Unit ${unit.number}: ${unit.title} · ${activity.languagePoint}`;
+    const meta = `${book.name} · ${unit.number === 0 ? unit.title : `${unitLabel(unit.number)}: ${unit.title}`} · ${activity.languagePoint}`;
 
     return (
         <div className="page-wrapper ws-page">

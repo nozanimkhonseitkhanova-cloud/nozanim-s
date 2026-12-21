@@ -6,8 +6,8 @@ import LogoutButton from '@/components/activity-book/LogoutButton';
 import { getCurrentUser } from '@/lib/auth';
 
 export const metadata = {
-    title: 'Activity Book — Speakout 3rd Edition',
-    description: 'Classroom activities and worksheets for every unit of Speakout 3rd Edition.',
+    title: 'Activity Book — Speakout, Academy Stars & Project',
+    description: 'Classroom activities and worksheets for every unit of Speakout, Academy Stars and Project.',
 };
 
 export default function ActivityBookLayout({ children }: { children: React.ReactNode }) {

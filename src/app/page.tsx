@@ -42,7 +42,7 @@ export default function LoginPage() {
           {isActivityBookSite ? <Icons.Book size={48} /> : <Icons.Logo size={48} />}
         </div>
         <h1 className="auth-title">{siteName}</h1>
-        <p className="auth-subtitle">{isActivityBookSite ? 'Speaking activities and worksheets for Speakout 3rd Edition' : 'English Speaking Assessment Platform'}</p>
+        <p className="auth-subtitle">{isActivityBookSite ? 'Speaking activities and worksheets for Speakout, Academy Stars and Project' : 'English Speaking Assessment Platform'}</p>
 
         {error && (
           <div className="error-message">
