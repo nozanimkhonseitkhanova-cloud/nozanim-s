@@ -3,8 +3,8 @@ import { unit } from './outline';
 
 // Unit outlines follow the Student's Book contents pages of Oxford's Project Fourth Edition (Tom Hutchinson).
 // Confirmed so far: the whole of Project 1 (from its contents page, where the Introduction is Unit 1),
-// Project 2 Introduction–Unit 3 and the whole of Project 4. Project 2 Units 4–6 and Project 3 are added
-// when their contents pages have been checked: nothing here is guessed.
+// the whole of Project 2 and the whole of Project 4. Project 3 is added when its contents page has been
+// checked: nothing here is guessed.
 // In Project 2 and Project 4, unit 0 is the Introduction unit.
 
 const g = (grammar: string, vocabulary: string) => `Grammar | | ${grammar} | ${vocabulary}`;
@@ -43,7 +43,6 @@ export const project: Book[] = [
     },
     {
         slug: 'project-2', series: 'project', level: 'Teens 2', name: 'Project 2 (Teens 2)', cefr: 'Teens', verified: true,
-        note: 'Units 4–6 of Project 2 will be added when their contents page has been checked.',
         units: [
             unit(0, 'Introduction', 'What sports and activities can you do?', [
                 g('be; can; questions; have got', 'Introductions; sports and activities; in the street; possessions'),
@@ -51,15 +50,27 @@ export const project: Book[] = [
             ]),
             unit(1, 'My life', 'What is your favourite day of the year?', [
                 g('Present simple: affirmative, negative and questions; ordinal numbers; Yes / No and Wh- questions; adverbs of frequency', 'Ordinal numbers; months of the year; dates; household jobs; holidays and festivals'),
-                c('Culture: A typical year in Britain / festivals. Across the Curriculum: time. Project: A Year in my Life'),
+                c('Culture: A typical year in Britain / festivals. Across the Curriculum: Science and Maths: time. Project: A Year in my Life. Song: Seven Days of the Week'),
             ]),
             unit(2, 'Animals', 'What is your favourite animal? What is it doing now?', [
                 g('Present continuous: affirmative, negative and questions; present continuous v. present simple; must; subject and object pronouns', 'Farm animals; wild animals'),
-                c('Culture: Animals in Britain. Across the Curriculum: animal classification. Project: Animals'),
+                c('Culture: Animals in Britain. Across the Curriculum: Biology: animal classification. Project: Animals. Song: Zoo, Zoo, Zoo'),
             ]),
             unit(3, 'Holidays', 'Where were you last summer?', [
                 g('Past simple: be; regular verbs; irregular verbs; questions and short answers', 'Phrases with at, in, on; holidays; holiday problems'),
-                c('Culture: Holidays. Across the Curriculum: transport. Project: Holidays'),
+                c('Culture: Holidays. Across the Curriculum: History: transport. Project: Holidays. Song: Fun, Fun, Fun'),
+            ]),
+            unit(4, 'Food', 'What do you usually eat for breakfast?', [
+                g('Countable and uncountable nouns; a / an; some and any; How much / How many?; articles: a / an, some, the; a little, a few', 'Food and drink'),
+                c('Speaking: asking for things in a café; acting out a story (Stone soup); How many … do you eat? Culture: British meals and mealtimes. Across the Curriculum: Geography: food from around the world. Project: Food. Song: Sausages with ice-cream'),
+            ]),
+            unit(5, 'The world', 'What is the most beautiful place in your country?', [
+                g('How questions; comparative adjectives; superlative adjectives; as … as', 'Places; the weather; adjectives'),
+                c('Speaking: comparing seasons, food, etc.; comparing your life. Culture: The weather in Britain. Across the Curriculum: Geography: the USA. Project: My country. Song: Dancing in the Street'),
+            ]),
+            unit(6, 'Entertainment', 'What are you going to do this weekend?', [
+                g('going to; adjectives and adverbs; have to; making suggestions', 'Types of TV programmes; types of films'),
+                c('Speaking: What are you going to do?; acting out a story; arranging a meeting. Culture: The British cinema. Across the Curriculum: Media studies: make your own film. Project: Entertainment. Song: Famous'),
             ]),
         ],
     },

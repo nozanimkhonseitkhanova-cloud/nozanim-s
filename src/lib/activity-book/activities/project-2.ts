@@ -1,9 +1,10 @@
 import type { BookActivities } from '../types';
+import { project2Part2 } from './project-2-part2';
 
-// Project 2 (Teens 2), Introduction (unit 0) and Units 1–3. Teenagers about 11–13, A1–A2.
+// Project 2 (Teens 2), Introduction (unit 0) and Units 1–3 here; Units 4–6 in project-2-part2.ts. Teenagers about 11–13, A1–A2.
 // Language in student-facing text stays within what each unit teaches.
 
-export const project2: BookActivities = {
+const project2Part1: BookActivities = {
     0: [
         {
             id: 'grammar', title: 'Who am I? Mystery ID cards', focus: 'Grammar', languagePoint: 'be; have got; questions',
@@ -270,3 +271,5 @@ export const project2: BookActivities = {
         },
     ],
 };
+
+export const project2: BookActivities = { ...project2Part1, ...project2Part2 };
